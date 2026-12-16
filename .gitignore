@@ -1,0 +1,24 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Local Claude Code settings
+.claude/
+
+# Train/test split data: large and rebuilt by 01_data_preparation.ipynb
+processed_data/*.pkl
+
+# CatBoost training logs from experiments
+catboost_info/
+
+# Patient files and reports downloaded from the app: never commit patient data
+*_updated_*.xlsx
+readmission_risk_report_*.docx

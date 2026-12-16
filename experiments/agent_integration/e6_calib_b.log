@@ -1,0 +1,40 @@
+
+=== integration__xgb60_nested_retune ===  base rate 0.1139
+  raw       Brier 0.11341  ECE(10 bins) 0.1294  mean pred 0.2433  AUC 0.6914
+  platt     Brier 0.09479  ECE(10 bins) 0.0029  mean pred 0.1139  AUC 0.6913
+  isotonic  Brier 0.09488  ECE(10 bins) 0.0014  mean pred 0.1139  AUC 0.6898
+  F1-max threshold (platt scale) per fold [0.155, 0.154, 0.154, 0.162, 0.153]; on all OOF: 0.155
+  cross-fitted: F1 0.3060 precision 0.2368 recall 0.4321 flagged 0.208
+  bands on platt-calibrated probs:
+              share_pts   rate  share_readmits
+b                                             
+high >=15%        0.223  0.231           0.453
+low <8%           0.417  0.056           0.206
+medium 8-15%      0.360  0.108           0.341
+  bands on isotonic-calibrated probs:
+              share_pts   rate  share_readmits
+b                                             
+high >=15%        0.212  0.236           0.438
+low <8%           0.397  0.055           0.191
+medium 8-15%      0.391  0.108           0.371
+  (raw uncalibrated scores band shares: {'high': 0.776, 'med': 0.211, 'low': 0.013} )
+
+=== integration__avg_xgb60_nested_retune_cb60_default_ ===  base rate 0.1139
+  raw       Brier 0.09906  ECE(10 bins) 0.0642  mean pred 0.1781  AUC 0.6926
+  platt     Brier 0.09459  ECE(10 bins) 0.0027  mean pred 0.1139  AUC 0.6925
+  isotonic  Brier 0.09465  ECE(10 bins) 0.0015  mean pred 0.1139  AUC 0.6913
+  F1-max threshold (platt scale) per fold [0.155, 0.147, 0.158, 0.147, 0.147]; on all OOF: 0.147
+  cross-fitted: F1 0.3060 precision 0.2322 recall 0.4488 flagged 0.220
+  bands on platt-calibrated probs:
+              share_pts   rate  share_readmits
+b                                             
+high >=15%        0.221  0.233           0.452
+low <8%           0.422  0.056           0.208
+medium 8-15%      0.357  0.108           0.340
+  bands on isotonic-calibrated probs:
+              share_pts   rate  share_readmits
+b                                             
+high >=15%        0.226  0.231           0.457
+low <8%           0.401  0.054           0.191
+medium 8-15%      0.374  0.107           0.352
+  (raw uncalibrated scores band shares: {'high': 0.519, 'med': 0.405, 'low': 0.076} )

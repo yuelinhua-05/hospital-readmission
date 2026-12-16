@@ -1,0 +1,4 @@
+band,patients,readmitted,share_of_patients_pct,actual_readmission_pct,share_of_all_readmissions_pct
+Low,8253,476,41.5,5.8,21.0
+Medium,7089,789,35.7,11.1,34.9
+High,4528,998,22.8,22.0,44.1

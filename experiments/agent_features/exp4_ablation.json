@@ -1,0 +1,242 @@
+{
+ "race": {
+  "dauc": 0.0010014239819586379,
+  "dpr": -0.0011737211161506832,
+  "wins_when_dropped": 4
+ },
+ "gender": {
+  "dauc": 0.0005604571312472384,
+  "dpr": -0.0026879710939243795,
+  "wins_when_dropped": 3
+ },
+ "age": {
+  "dauc": 0.00037604791393919257,
+  "dpr": -0.0020288187226297936,
+  "wins_when_dropped": 3
+ },
+ "admission_type_id": {
+  "dauc": -0.001060789380172178,
+  "dpr": -0.0028744862868027464,
+  "wins_when_dropped": 1
+ },
+ "discharge_disposition_id": {
+  "dauc": -0.02533494478009606,
+  "dpr": -0.028622700148599377,
+  "wins_when_dropped": 0
+ },
+ "admission_source_id": {
+  "dauc": -0.0006968911812445189,
+  "dpr": -0.0028196071621166665,
+  "wins_when_dropped": 2
+ },
+ "time_in_hospital": {
+  "dauc": 0.0007854248707994226,
+  "dpr": -0.0011119766989262203,
+  "wins_when_dropped": 4
+ },
+ "payer_code": {
+  "dauc": -0.0012351524369692112,
+  "dpr": -0.0030820916049036917,
+  "wins_when_dropped": 1
+ },
+ "medical_specialty": {
+  "dauc": -0.0006668078921791443,
+  "dpr": -0.0028354908662966026,
+  "wins_when_dropped": 2
+ },
+ "num_lab_procedures": {
+  "dauc": 0.0009307951163453953,
+  "dpr": -0.0008709230771620057,
+  "wins_when_dropped": 3
+ },
+ "num_procedures": {
+  "dauc": 0.0013693179468913686,
+  "dpr": -0.0005117917248385007,
+  "wins_when_dropped": 4
+ },
+ "num_medications": {
+  "dauc": 0.0006913008627261519,
+  "dpr": -0.0006376678280711978,
+  "wins_when_dropped": 3
+ },
+ "number_outpatient": {
+  "dauc": -0.00035497633985319687,
+  "dpr": -0.001825182203755138,
+  "wins_when_dropped": 1
+ },
+ "number_emergency": {
+  "dauc": 0.0005587403644254252,
+  "dpr": -0.0018155194236609885,
+  "wins_when_dropped": 3
+ },
+ "number_inpatient": {
+  "dauc": -0.0010365977547924566,
+  "dpr": -0.0027988352826902483,
+  "wins_when_dropped": 2
+ },
+ "number_diagnoses": {
+  "dauc": -0.00010927411197136916,
+  "dpr": -0.001542376934068951,
+  "wins_when_dropped": 2
+ },
+ "max_glu_serum": {
+  "dauc": 0.0006998571486525051,
+  "dpr": -0.0004066211725485769,
+  "wins_when_dropped": 4
+ },
+ "A1Cresult": {
+  "dauc": 0.0005895037647490664,
+  "dpr": -0.0012284353244671753,
+  "wins_when_dropped": 4
+ },
+ "metformin": {
+  "dauc": 0.0002502374887465075,
+  "dpr": -0.0019185631370767064,
+  "wins_when_dropped": 3
+ },
+ "repaglinide": {
+  "dauc": 0.00042520524877107666,
+  "dpr": -0.0009207807808246093,
+  "wins_when_dropped": 3
+ },
+ "nateglinide": {
+  "dauc": 0.0003553524121963525,
+  "dpr": -0.0011330694435921385,
+  "wins_when_dropped": 3
+ },
+ "glimepiride": {
+  "dauc": 0.0008047280152414515,
+  "dpr": -0.0018061758619316581,
+  "wins_when_dropped": 5
+ },
+ "glipizide": {
+  "dauc": 0.0016585386613861219,
+  "dpr": -0.0012403727268453014,
+  "wins_when_dropped": 5
+ },
+ "glyburide": {
+  "dauc": 0.00036655386869870464,
+  "dpr": -0.0015567958379355817,
+  "wins_when_dropped": 4
+ },
+ "pioglitazone": {
+  "dauc": 0.0008089902107782931,
+  "dpr": -0.001786085447274177,
+  "wins_when_dropped": 3
+ },
+ "rosiglitazone": {
+  "dauc": 2.839543322696869e-06,
+  "dpr": -0.0013337241165519876,
+  "wins_when_dropped": 3
+ },
+ "acarbose": {
+  "dauc": -0.0005171758467438226,
+  "dpr": -0.0017560516844503716,
+  "wins_when_dropped": 0
+ },
+ "insulin": {
+  "dauc": -0.00011802250944872305,
+  "dpr": -0.0017693656375814548,
+  "wins_when_dropped": 1
+ },
+ "glyburide-metformin": {
+  "dauc": 0.0006990152424518614,
+  "dpr": -0.0005223576407228425,
+  "wins_when_dropped": 3
+ },
+ "change": {
+  "dauc": -6.402839237975577e-05,
+  "dpr": -0.0012752786715036434,
+  "wins_when_dropped": 2
+ },
+ "diabetesMed": {
+  "dauc": 0.0004689162330876462,
+  "dpr": -0.00028532524707167715,
+  "wins_when_dropped": 3
+ },
+ "charlson": {
+  "dauc": -0.0007901181435403304,
+  "dpr": -0.0034170780209582642,
+  "wins_when_dropped": 2
+ },
+ "lace": {
+  "dauc": 0.0006558212761842875,
+  "dpr": -0.001668051618936356,
+  "wins_when_dropped": 4
+ },
+ "total_prior_visits": {
+  "dauc": 0.0008169002548713333,
+  "dpr": -0.00016343910174209663,
+  "wins_when_dropped": 3
+ },
+ "diag_1_group": {
+  "dauc": -0.001158816532952689,
+  "dpr": -0.003139648336623002,
+  "wins_when_dropped": 1
+ },
+ "diabetes_primary": {
+  "dauc": 0.00018262862403655155,
+  "dpr": -0.0018284726662845252,
+  "wins_when_dropped": 3
+ },
+ "dm_complication": {
+  "dauc": 4.4914318328914685e-05,
+  "dpr": -0.0015274673614624923,
+  "wins_when_dropped": 2
+ },
+ "has_heart_failure": {
+  "dauc": -0.00030535500864148357,
+  "dpr": -0.0027398720517162354,
+  "wins_when_dropped": 2
+ },
+ "has_ckd": {
+  "dauc": -0.0005205026304702986,
+  "dpr": -0.0022632614258879637,
+  "wins_when_dropped": 1
+ },
+ "has_copd": {
+  "dauc": -0.0002678039523108522,
+  "dpr": -0.002904031658594869,
+  "wins_when_dropped": 1
+ },
+ "n_diabetes_meds": {
+  "dauc": 0.0002805532018364199,
+  "dpr": -0.0021201723621669167,
+  "wins_when_dropped": 2
+ },
+ "n_dose_changes": {
+  "dauc": 0.000425716053078129,
+  "dpr": -0.0008236714900591857,
+  "wins_when_dropped": 2
+ },
+ "on_insulin": {
+  "dauc": 0.000853605096525012,
+  "dpr": -0.000578439185761731,
+  "wins_when_dropped": 5
+ },
+ "insulin_up": {
+  "dauc": 0.0008208881134948332,
+  "dpr": -0.0010446715518118489,
+  "wins_when_dropped": 3
+ },
+ "meds_per_day": {
+  "dauc": 0.0007615698574520158,
+  "dpr": -0.003056409088383888,
+  "wins_when_dropped": 4
+ },
+ "labs_per_day": {
+  "dauc": 0.000630647190854372,
+  "dpr": -0.0018823682688228038,
+  "wins_when_dropped": 3
+ },
+ "age_70plus": {
+  "dauc": 0.0006697636203639723,
+  "dpr": -0.001954380223189234,
+  "wins_when_dropped": 3
+ },
+ "age_80plus": {
+  "dauc": 0.000921756116334893,
+  "dpr": -0.0006995377701940475,
+  "wins_when_dropped": 3
+ }
+}

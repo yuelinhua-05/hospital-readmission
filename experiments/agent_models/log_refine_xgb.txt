@@ -1,0 +1,2 @@
+[models] xgb_optuna_sqrt_refit: AUC 0.6821±0.0073  PR-AUC 0.2368  (49.9s)
+[models] xgb_optuna_sqrt_refit_5seed: AUC 0.6822±0.0073  PR-AUC 0.2377  (112.3s)

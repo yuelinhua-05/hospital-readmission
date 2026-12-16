@@ -1,0 +1,10 @@
+  rf (10, 0.2): inner 0.6646
+  rf (10, 0.4): inner 0.6632
+  rf (30, 0.2): inner 0.6676
+  rf (30, 0.4): inner 0.6687
+[models] random_forest: AUC 0.6726±0.0091  PR-AUC 0.2259  (137.3s)
+  et (10, 0.3): inner 0.6666
+  et (10, 0.6): inner 0.6636
+  et (30, 0.3): inner 0.6702
+  et (30, 0.6): inner 0.6697
+[models] extra_trees: AUC 0.6718±0.0100  PR-AUC 0.2246  (78.0s)

@@ -1,0 +1,25 @@
+# Theme for the readmission risk app (read when running `streamlit run app/app.py` from this folder)
+[theme]
+base = "light"
+primaryColor = "#1d5fa8"            # calm clinical blue: red is kept for "High risk" only
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#ffffff"      # input boxes: white, so they stand out on the tinted form panel
+textColor = "#1f2933"
+baseRadius = "0.5rem"
+# Headings: semibold title and %, medium section headings (Streamlit defaults to 700),
+# so hierarchy comes from size and colour and the band-coloured % stays the loudest thing
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+# Band colours (same as BAND_COLOURS in app.py), so the coloured %, alerts and band scale match
+redColor = "#c0392b"
+orangeColor = "#9c640c"
+greenColor = "#1b7a42"
+# Coloured text (:red[] etc.: the big %, alert text, colour keys). Streamlit darkens these by
+# default; set them to the exact band / reason colours (all >= 4.5:1 on white)
+redTextColor = "#c0392b"
+orangeTextColor = "#9c640c"
+yellowTextColor = "#9c640c"         # st.warning text (the Medium-risk alert): same amber as the %
+greenTextColor = "#1b7a42"
+blueTextColor = "#2471a3"           # = "lowers risk" blue in the charts
+
+[client]
+toolbarMode = "minimal"             # hide developer menus (Deploy etc.) from doctors

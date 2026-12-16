@@ -1,0 +1,10 @@
+{
+  "xgboost": {
+    "intercept": -0.8996965642704365,
+    "slope": 1.0833048205745086
+  },
+  "risk_bands": {
+    "medium_from": 0.08,
+    "high_from": 0.15
+  }
+}

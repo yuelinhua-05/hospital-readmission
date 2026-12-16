@@ -1,0 +1,3 @@
+[cleaning] seednoise_xgb_ref_seed1: AUC 0.6705±0.0045  PR-AUC 0.2277  (20.8s)
+[cleaning] seednoise_xgb_ref_seed2: AUC 0.6692±0.0048  PR-AUC 0.2264  (25.7s)
+[cleaning] seednoise_xgb_ref_seed3: AUC 0.6694±0.0050  PR-AUC 0.2255  (26.4s)

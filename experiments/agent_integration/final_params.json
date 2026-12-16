@@ -1,0 +1,109 @@
+{
+ "final": "xgb",
+ "final_note": "Single XGBoost on 60 features. Optional 'ensemble' (equal-weight probability average of xgb + cb) adds ~+0.001 AUC / +0.004 PR-AUC; set final='ensemble' to use it.",
+ "features": {
+  "n": 60,
+  "history_features": [
+   "n_prior_enc",
+   "prev_los",
+   "prior_los_sum",
+   "prior_emerg_adm",
+   "prev_nmed_delta",
+   "prev_ninp_delta",
+   "prev_charlson",
+   "charlson_delta",
+   "prev_disp",
+   "same_d1_as_prev",
+   "d1_seen_before",
+   "prev_insulin"
+  ],
+  "include_eid_gap": false,
+  "dropped": [
+   "diabetesMed"
+  ]
+ },
+ "xgboost": {
+  "params": {
+   "learning_rate": 0.012706840966508402,
+   "max_depth": 6,
+   "min_child_weight": 2.357093695811238,
+   "gamma": 3.8904748980029327,
+   "subsample": 0.6265431002426901,
+   "colsample_bytree": 0.6527959817776763,
+   "colsample_bynode": 0.9518574818701409,
+   "reg_alpha": 2.6056215089725616,
+   "reg_lambda": 7.825661181467786,
+   "max_cat_to_onehot": 11,
+   "max_cat_threshold": 54
+  },
+  "spw_mode": "sqrt",
+  "min_freq": 0.0,
+  "n_estimators": "early stopping (150, AUC) on patient-grouped 15% inner split of the training data, refit on all training rows with 1.15x best iteration",
+  "tuning": "Optuna TPE 35 trials, 3 patient-grouped inner folds (seed 7), all training rows; trial 0 = previous 48-feature params"
+ },
+ "catboost": {
+  "params": {
+   "depth": 6,
+   "l2_leaf_reg": 3,
+   "random_strength": 1,
+   "bagging_temperature": 1,
+   "rsm": 1.0,
+   "one_hot_max_size": 2,
+   "border_count": 254,
+   "grow_policy": "SymmetricTree",
+   "learning_rate": 0.04
+  },
+  "min_freq": 0.0,
+  "class_weights": "none",
+  "iterations": "early stopping (200) on grouped 15% inner split, refit 1.15x"
+ },
+ "ensemble": {
+  "members": [
+   "xgb",
+   "cb"
+  ],
+  "weights": [
+   0.5,
+   0.5
+  ],
+  "method": "prob"
+ },
+ "calibration": {
+  "method": "platt",
+  "fit_on": "cross-fitted OOF scores of the training data (5 patient-grouped folds)",
+  "note": "isotonic equal Brier, slightly lower AUC (ties); raw XGB scores are inflated by spw (mean 0.24) so calibration is required"
+ },
+ "threshold": {
+  "f1_max_platt_prob": 0.155,
+  "expected": "F1 0.306, precision 0.237, recall 0.432, flags 20.8% of encounters (cross-fitted OOF)"
+ },
+ "risk_bands": {
+  "cutoffs_platt_prob": [
+   0.08,
+   0.15
+  ],
+  "low": {
+   "share": 0.417,
+   "rate": 0.056,
+   "share_readmits": 0.206
+  },
+  "medium": {
+   "share": 0.36,
+   "rate": 0.108,
+   "share_readmits": 0.341
+  },
+  "high": {
+   "share": 0.223,
+   "rate": 0.231,
+   "share_readmits": 0.453
+  }
+ },
+ "cv": {
+  "xgb_nested_auc": "0.6916 +/- 0.0080",
+  "xgb_nested_pr_auc": 0.2471,
+  "ensemble_auc": "0.6927 +/- 0.0077",
+  "ensemble_pr_auc": 0.2515,
+  "current_model_auc": 0.6777,
+  "current_model_pr_auc": 0.2317
+ }
+}

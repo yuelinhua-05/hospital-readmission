@@ -1,0 +1,6 @@
+  cb best iter 559
+  cb best iter 435
+  cb best iter 876
+  cb best iter 900
+  cb best iter 430
+[models] catboost_default_es: AUC 0.6794±0.0076  PR-AUC 0.2392  (299.9s)

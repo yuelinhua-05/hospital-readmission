@@ -1,0 +1,9 @@
+streamlit>=1.68   # tested version; needs download_button(data=<function>)
+xgboost==3.2.0
+scikit-learn==1.8.0
+pandas>=3.0         # str dtype: the saved X_train/X_test and records.py rely on it
+numpy
+altair
+joblib
+python-docx>=1.1
+openpyxl>=3.1      # Excel files of patient visits (read/write in memory)

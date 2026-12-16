@@ -1,0 +1,8 @@
+[integration] xgb48_tuned_rare0: AUC 0.6817±0.0071  PR-AUC 0.2369  (23.6s)
+xgb48_tuned_rare0: AUC 0.6817±0.0071 PR 0.2369 | dAUC +0.0040±0.0013 dPR +0.0052±0.0019 won 5/5
+[integration] xgb48_tuned_rare002: AUC 0.6798±0.0078  PR-AUC 0.2348  (26.2s)
+xgb48_tuned_rare002: AUC 0.6798±0.0078 PR 0.2348 | dAUC +0.0022±0.0019 dPR +0.0031±0.0018 won 4/5
+[integration] xgb60_tuned_rare0: AUC 0.6911±0.0077  PR-AUC 0.2457  (42.0s)
+xgb60_tuned_rare0: AUC 0.6911±0.0077 PR 0.2457 | dAUC +0.0134±0.0031 dPR +0.0140±0.0033 won 5/5
+[integration] xgb60_tuned_rare002: AUC 0.6896±0.0079  PR-AUC 0.2442  (42.1s)
+xgb60_tuned_rare002: AUC 0.6896±0.0079 PR 0.2442 | dAUC +0.0119±0.0034 dPR +0.0125±0.0021 won 5/5

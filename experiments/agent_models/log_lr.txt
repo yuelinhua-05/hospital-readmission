@@ -1,0 +1,20 @@
+  lr_spline 0.003: inner 0.6634
+  lr_spline 0.01: inner 0.6659
+  lr_spline 0.03: inner 0.6665
+  lr_spline 0.1: inner 0.6661
+[models] lr_spline: AUC 0.6676±0.0072  PR-AUC 0.2178  (15.1s)
+[models] lr_spline_balanced: AUC 0.6681±0.0068  PR-AUC 0.2161  (15.5s)
+[models] lr_linear: AUC 0.6680±0.0079  PR-AUC 0.2127  (12.9s)
+  lr_spline_inter 0.01: inner 0.6675
+  lr_spline_inter 0.03: inner 0.6682
+[models] lr_spline_inter: AUC 0.6690±0.0072  PR-AUC 0.2190  (14.8s)
+  lr_en (0.03, 0.5): inner 0.6668
+  lr_en (0.1, 0.5): inner 0.6672
+[models] lr_spline_elasticnet: AUC 0.6681±0.0072  PR-AUC 0.2179  (1000.3s)
+  mlp (0.01, (64,)): inner 0.6594
+  mlp (0.01, (128, 32)): inner 0.6646
+  mlp (0.1, (64,)): inner 0.6593
+  mlp (0.1, (128, 32)): inner 0.6607
+  mlp (1.0, (64,)): inner 0.6661
+  mlp (1.0, (128, 32)): inner 0.6678
+[models] mlp: AUC 0.6675±0.0098  PR-AUC 0.2161  (38.4s)

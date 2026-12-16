@@ -1,0 +1,28 @@
+lr60_C0.03: AUC 0.6768±0.0066 PR 0.2230 | dAUC -0.0009±0.0042 dPR -0.0087±0.0025 won 2/5  # 60 feats LR raw+log, C=0.03, no weight
+lr60_C0.1: AUC 0.6766±0.0064 PR 0.2234 | dAUC -0.0011±0.0040 dPR -0.0083±0.0026 won 1/5  # 60 feats LR raw+log, C=0.1, no weight
+lr60_C0.3: AUC 0.6763±0.0064 PR 0.2232 | dAUC -0.0014±0.0039 dPR -0.0085±0.0024 won 1/5  # 60 feats LR raw+log, C=0.3, no weight
+lr48_C0.1: AUC 0.6695±0.0073 PR 0.2188 | dAUC -0.0082±0.0019 dPR -0.0129±0.0010 won 0/5  # 48 feats LR raw+log C=0.1
+xgb48_tuned_rare0: AUC 0.6817±0.0071 PR 0.2369 | dAUC +0.0040±0.0013 dPR +0.0052±0.0019 won 5/5  # 48 feats, models tuned params, sqrt spw, refit, rare 0
+xgb48_tuned_rare002: AUC 0.6798±0.0078 PR 0.2348 | dAUC +0.0022±0.0019 dPR +0.0031±0.0018 won 4/5  # 48 feats, tuned, rare 0.2%
+xgb60_tuned_rare0: AUC 0.6911±0.0077 PR 0.2457 | dAUC +0.0134±0.0031 dPR +0.0140±0.0033 won 5/5  # 60 feats, tuned, rare 0
+xgb60_tuned_rare002: AUC 0.6896±0.0079 PR 0.2442 | dAUC +0.0119±0.0034 dPR +0.0125±0.0021 won 5/5  # 60 feats, tuned, rare 0.2%
+cb48_default: AUC 0.6811±0.0071 PR 0.2414 | dAUC +0.0034±0.0019 dPR +0.0097±0.0030 won 4/5  # 48 feats CatBoost defaults lr .04 refit
+cb60_default: AUC 0.6903±0.0071 PR 0.2492 | dAUC +0.0126±0.0024 dPR +0.0175±0.0053 won 5/5  # 60 feats CatBoost defaults lr .04 refit
+avg[xgb60_tuned_rare0+cb60_default]: AUC 0.6925±0.0076 PR 0.2507 | dAUC +0.0148±0.0028 dPR +0.0190±0.0042 won 5/5  # simple probability average, equal weights
+rankavg[xgb60_tuned_rare0+cb60_default]: AUC 0.6922±0.0074 PR 0.2486 | dAUC +0.0145±0.0028 dPR +0.0169±0.0044 won 5/5  # within-fold rank average, equal weights
+stackLR_xfit[xgb60_tuned_rare0+cb60_default]: AUC 0.6924±0.0074 PR 0.2505 | dAUC +0.0147±0.0027 dPR +0.0188±0.0042 won 5/5  # cross-fitted logistic stacker on logit OOF preds
+wblend_xfit[xgb60_tuned_rare0+cb60_default]: AUC 0.6925±0.0075 PR 0.2509 | dAUC +0.0148±0.0028 dPR +0.0192±0.0042 won 5/5  # cross-fitted weight for first model, chosen [np.float64(0.45), np.float64(0.45), np.float64(0.4), np.float64(0.45), np.float64(0.4)]
+avg[xgb60_tuned_rare0+cb60_default+lr60_C0_1]: AUC 0.6911±0.0073 PR 0.2464 | dAUC +0.0134±0.0031 dPR +0.0147±0.0037 won 5/5  # simple probability average, equal weights
+rankavg[xgb60_tuned_rare0+cb60_default+lr60_C0_1]: AUC 0.6895±0.0071 PR 0.2419 | dAUC +0.0119±0.0031 dPR +0.0102±0.0035 won 5/5  # within-fold rank average, equal weights
+stackLR_xfit[xgb60_tuned_rare0+cb60_default+lr60_C0_1]: AUC 0.6926±0.0075 PR 0.2508 | dAUC +0.0149±0.0026 dPR +0.0191±0.0042 won 5/5  # cross-fitted logistic stacker on logit OOF preds
+cb60_depth8: AUC 0.6902±0.0074 PR 0.2488 | dAUC +0.0125±0.0020 dPR +0.0171±0.0051 won 5/5  # 60 feats CatBoost depth 8
+xgb60_retuned_full_OPTIMISTIC: AUC 0.6921±0.0079 PR 0.2466 | dAUC +0.0144±0.0033 dPR +0.0149±0.0011 won 5/5  # params re-tuned on ALL training rows (overlaps outer val folds -> optimistic)
+xgb60_nested_retune: AUC 0.6916±0.0080 PR 0.2471 | dAUC +0.0139±0.0035 dPR +0.0154±0.0014 won 5/5  # nested retune (honest)
+avg[xgb60_nested_retune+cb60_default]: AUC 0.6927±0.0077 PR 0.2515 | dAUC +0.0150±0.0030 dPR +0.0198±0.0036 won 5/5  # simple probability average, equal weights
+rankavg[xgb60_nested_retune+cb60_default]: AUC 0.6924±0.0076 PR 0.2498 | dAUC +0.0147±0.0028 dPR +0.0181±0.0033 won 5/5  # within-fold rank average, equal weights
+stackLR_xfit[xgb60_nested_retune+cb60_default]: AUC 0.6925±0.0075 PR 0.2512 | dAUC +0.0149±0.0029 dPR +0.0195±0.0035 won 5/5  # cross-fitted logistic stacker on logit OOF preds
+wblend_xfit[xgb60_nested_retune+cb60_default]: AUC 0.6926±0.0076 PR 0.2515 | dAUC +0.0149±0.0030 dPR +0.0198±0.0038 won 5/5  # cross-fitted weight for first model, chosen [np.float64(0.45), np.float64(0.5), np.float64(0.45), np.float64(0.5), np.float64(0.4)]
+avg[xgb60_retuned_full_OPTIMISTIC+cb60_default]: AUC 0.6932±0.0076 PR 0.2519 | dAUC +0.0156±0.0029 dPR +0.0202±0.0031 won 5/5  # simple probability average, equal weights
+rankavg[xgb60_retuned_full_OPTIMISTIC+cb60_default]: AUC 0.6928±0.0075 PR 0.2499 | dAUC +0.0152±0.0028 dPR +0.0182±0.0029 won 5/5  # within-fold rank average, equal weights
+stackLR_xfit[xgb60_retuned_full_OPTIMISTIC+cb60_default]: AUC 0.6931±0.0074 PR 0.2514 | dAUC +0.0154±0.0027 dPR +0.0197±0.0030 won 5/5  # cross-fitted logistic stacker on logit OOF preds
+wblend_xfit[xgb60_retuned_full_OPTIMISTIC+cb60_default]: AUC 0.6932±0.0076 PR 0.2518 | dAUC +0.0155±0.0028 dPR +0.0201±0.0032 won 5/5  # cross-fitted weight for first model, chosen [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.45)]

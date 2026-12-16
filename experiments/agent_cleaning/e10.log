@@ -1,0 +1,4 @@
+[cleaning] best_module_xgb_ref_params: AUC 0.6771±0.0071  PR-AUC 0.2347  (18.6s)
+[cleaning] best_module_xgb_tuned_params: AUC 0.6799±0.0083  PR-AUC 0.2352  (16.3s)
+[cleaning] best_module_xgb_tuned_weighted: AUC 0.6791±0.0078  PR-AUC 0.2323  (20.8s)
+[cleaning] best_module_lr: AUC 0.6693±0.0073  PR-AUC 0.2170  (21.2s)

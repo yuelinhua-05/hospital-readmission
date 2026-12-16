@@ -1,0 +1,65 @@
+{
+ "xgboost": {
+  "params": {
+   "learning_rate": 0.01650596217688864,
+   "max_depth": 6,
+   "min_child_weight": 16.812424148480556,
+   "gamma": 3.9177645693713363,
+   "subsample": 0.7893493313732137,
+   "colsample_bytree": 0.4431320937220154,
+   "colsample_bynode": 0.9590700529249991,
+   "reg_alpha": 0.5164836694378643,
+   "reg_lambda": 12.69266306208235,
+   "max_cat_to_onehot": 14,
+   "max_cat_threshold": 41
+  },
+  "scale_pos_weight": "sqrt(neg/pos) ~= 2.78 (sqrt mode best; full ~7.7 is -0.0003, none -0.0017)",
+  "rare_category_min_freq": 0.0,
+  "tree_method": "hist",
+  "enable_categorical": true,
+  "n_estimators": "early stopping (150 rounds, eval_metric auc) on a patient-grouped 15% split of the training data, then refit on ALL training rows with 1.15 x best_iteration (~400-520 trees at lr 0.0165)",
+  "cv_auc": "0.6821 +/- 0.0073 (non-nested; see nested estimate)"
+ },
+ "catboost": {
+  "params": {
+   "depth": 6,
+   "l2_leaf_reg": 3,
+   "random_strength": 1,
+   "bagging_temperature": 1,
+   "rsm": 1.0,
+   "one_hot_max_size": 2,
+   "border_count": 254,
+   "grow_policy": "SymmetricTree",
+   "learning_rate": 0.04
+  },
+  "class_weights": "none (SqrtBalanced -0.0003 AUC/-0.004 PR-AUC; Balanced -0.0017 AUC/-0.009 PR-AUC)",
+  "iterations": "early stopping (200) on grouped 15% inner split; ~500-900 at lr 0.04-0.05",
+  "cat_features": "all string columns, NaN -> 'Unknown', no rare grouping",
+  "note": "20-trial Optuna search did not beat CatBoost defaults (trial 0 = defaults was best)"
+ },
+ "logistic_regression": {
+  "best": "lr_spline_inter",
+  "C": 0.03,
+  "penalty": "l2",
+  "class_weight": null,
+  "preprocessing": "log1p on skewed counts; cubic splines (5 quantile knots) on continuous numerics; flags scaled; one-hot (min_frequency 0.005); pairwise products of 7 key numerics (number_inpatient, number_emergency, time_in_hospital, number_diagnoses, num_medications, charlson, age)"
+ },
+ "hist_gradient_boosting": {
+  "max_leaf_nodes": 15,
+  "min_samples_leaf": 100,
+  "l2_regularization": 1.0,
+  "learning_rate": 0.03,
+  "categorical_features": "from_dtype",
+  "early_stopping": true
+ },
+ "random_forest": {
+  "n_estimators": 500,
+  "min_samples_leaf": 30,
+  "max_features": 0.4
+ },
+ "extra_trees": {
+  "n_estimators": 500,
+  "min_samples_leaf": 30,
+  "max_features": 0.3
+ }
+}

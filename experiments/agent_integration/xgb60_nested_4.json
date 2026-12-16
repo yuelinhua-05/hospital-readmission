@@ -1,0 +1,17 @@
+{
+ "params": {
+  "learning_rate": 0.01099939672368654,
+  "max_depth": 6,
+  "min_child_weight": 5.978339001636391,
+  "gamma": 5.788988603098006,
+  "subsample": 0.8964401572473176,
+  "colsample_bytree": 0.5302221699163452,
+  "colsample_bynode": 0.8978810320424337,
+  "reg_alpha": 1.0559238236325303,
+  "reg_lambda": 8.87085137473263,
+  "max_cat_to_onehot": 5,
+  "max_cat_threshold": 45
+ },
+ "inner_auc": 0.6858771494153819,
+ "trial0_inner_auc": 0.6843426745442743
+}

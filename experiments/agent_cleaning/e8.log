@@ -1,0 +1,7 @@
+[cleaning] tuned_xgb_ref: AUC 0.6780±0.0071  PR-AUC 0.2318  (21.1s)
+[cleaning] tuned_xgb_noweight: AUC 0.6786±0.0077  PR-AUC 0.2333  (17.9s)
+[cleaning] tuned_xgb_rare0.002: AUC 0.6791±0.0077  PR-AUC 0.2323  (20.8s)
+[cleaning] tuned_xgb_rare0: AUC 0.6797±0.0081  PR-AUC 0.2339  (18.8s)
+[cleaning] tuned_xgb_noweight_rare0.002: AUC 0.6799±0.0083  PR-AUC 0.2352  (20.6s)
+[cleaning] tuned_xgb_noweight_rare0.002_600t: AUC 0.6815±0.0079  PR-AUC 0.2382  (30.2s)
+[cleaning] ref_xgb_noweight_rare0.002: AUC 0.6771±0.0071  PR-AUC 0.2347  (22.6s)

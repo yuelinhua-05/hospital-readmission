@@ -1,0 +1,6 @@
+[integration] cb48_default: AUC 0.6811±0.0071  PR-AUC 0.2414  (518.9s)
+cb48_default: AUC 0.6811±0.0071 PR 0.2414 | dAUC +0.0034±0.0019 dPR +0.0097±0.0030 won 4/5
+[integration] cb60_default: AUC 0.6903±0.0071  PR-AUC 0.2492  (684.0s)
+cb60_default: AUC 0.6903±0.0071 PR 0.2492 | dAUC +0.0126±0.0024 dPR +0.0175±0.0053 won 5/5
+[integration] cb60_depth8: AUC 0.6902±0.0074  PR-AUC 0.2488  (685.9s)
+cb60_depth8: AUC 0.6902±0.0074 PR 0.2488 | dAUC +0.0125±0.0020 dPR +0.0171±0.0051 won 5/5

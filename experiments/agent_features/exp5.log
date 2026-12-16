@@ -1,0 +1,8 @@
+[features] hist_safe_meds_comorb: AUC 0.6789±0.0073  PR-AUC 0.2346  (38.5s)
+   dAUC +0.0091 (folds [0.0092 0.0067 0.0109 0.0078 0.0109])  dPR +0.0046 wins 5/5
+[features] hist_safe_meds: AUC 0.6793±0.0064  PR-AUC 0.2348  (33.5s)
+   dAUC +0.0095 (folds [0.0106 0.0135 0.0084 0.0052 0.01  ])  dPR +0.0049 wins 5/5
+[features] hist_safe_core: AUC 0.6779±0.0070  PR-AUC 0.2332  (35.9s)
+   dAUC +0.0081 (folds [0.0087 0.008  0.009  0.0044 0.0104])  dPR +0.0033 wins 5/5
+seed 1 base 0.6714 hist_safe 0.6782 d 0.0068 dPR 0.0067
+seed 2 base 0.6705 hist_safe 0.679 d 0.0085 dPR 0.0063

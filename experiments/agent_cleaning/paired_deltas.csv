@@ -1,0 +1,71 @@
+name,auc,auc_sd,pr_auc,ref,d_auc,d_auc_sd,folds_better,d_pr,notes
+baseline_xgb_ref,0.6695,0.0059,0.2284,baseline_xgb_ref,0.0,0.0,0,0.0,"XGB ref d5, native cats, Unknown fill, rare<1%, spw"
+baseline_lr_ref,0.6675,0.0075,0.2101,baseline_lr_ref,0.0,0.0,0,0.0,LR README preprocessing C=1 balanced
+baseline_lr_C0.1,0.6681,0.007,0.2104,baseline_lr_ref,0.0005,0.0008,4,0.0004,LR C=0.1
+imb_xgb_noweight,0.6758,0.0066,0.2338,baseline_xgb_ref,0.0063,0.0022,5,0.0054,XGB no class weight
+imb_xgb_sqrtweight,0.674,0.0077,0.2318,baseline_xgb_ref,0.0045,0.0022,5,0.0034,XGB spw=sqrt(7.8)
+imb_xgb_undersample_1to1,0.6659,0.007,0.22,baseline_xgb_ref,-0.0036,0.0044,1,-0.0085,"XGB random undersample train fold to 1:1, no weight"
+imb_xgb_undersample_1to3,0.6721,0.0059,0.2293,baseline_xgb_ref,0.0026,0.002,4,0.0008,"XGB undersample to 1:3, no weight"
+imb_xgb_oversample,0.6682,0.0064,0.2251,baseline_xgb_ref,-0.0013,0.0019,1,-0.0033,"XGB random oversample 1:1, no weight"
+imb_xgb_bagged_undersample5,0.676,0.0071,0.2307,baseline_xgb_ref,0.0065,0.0031,5,0.0023,5x XGB on balanced undersamples averaged
+imb_xgb_smotenc_0.5,0.6274,0.0041,0.182,baseline_xgb_ref,-0.0421,0.0059,0,-0.0465,"SMOTE-NC minority to 50% of majority, train fold only, no weight"
+imb_balanced_rf,0.6694,0.0086,0.2169,baseline_xgb_ref,-0.0001,0.0035,1,-0.0115,"imblearn BalancedRandomForest 500 trees, ordinal cats"
+imb_lr_noweight,0.6672,0.0072,0.2116,baseline_lr_ref,-0.0003,0.0006,1,0.0016,LR no class weight
+imb_lr_undersample,0.6647,0.0068,0.2084,baseline_lr_ref,-0.0028,0.0018,1,-0.0017,LR undersample 1:1
+miss_xgb_nativeNaN,0.6699,0.006,0.2265,baseline_xgb_ref,0.0004,0.0009,3,-0.0019,XGB: leave race/specialty/payer missing as NaN (XGB learns default direction)
+miss_xgb_unknown_flags,0.6698,0.0053,0.226,baseline_xgb_ref,0.0003,0.0014,3,-0.0024,XGB: Unknown + explicit is-missing flags
+miss_xgb_drop_payer,0.6682,0.0045,0.2254,baseline_xgb_ref,-0.0013,0.0022,1,-0.003,XGB: drop payer_code
+miss_xgb_drop_specialty,0.6698,0.0049,0.2268,baseline_xgb_ref,0.0003,0.0023,2,-0.0016,XGB: drop medical_specialty
+miss_lr_drop_payer,0.6671,0.0073,0.2098,baseline_lr_ref,-0.0005,0.0011,2,-0.0003,LR: drop payer_code
+miss_lr_drop_specialty,0.6674,0.0072,0.2097,baseline_lr_ref,-0.0001,0.001,2,-0.0004,LR: drop medical_specialty
+rare_xgb_0.0,0.6718,0.0073,0.2296,baseline_xgb_ref,0.0023,0.0028,4,0.0012,XGB rare threshold 0.0
+rare_lr_0.0,0.6699,0.0091,0.2137,baseline_lr_ref,0.0024,0.0016,4,0.0036,LR one-hot min_frequency 0.0
+rare_xgb_0.002,0.6723,0.0076,0.2295,baseline_xgb_ref,0.0028,0.0025,5,0.0011,XGB rare threshold 0.002
+rare_lr_0.002,0.6692,0.0082,0.2122,baseline_lr_ref,0.0017,0.001,5,0.0021,LR one-hot min_frequency 0.002
+rare_xgb_0.005,0.6705,0.0063,0.2295,baseline_xgb_ref,0.001,0.0012,4,0.001,XGB rare threshold 0.005
+rare_lr_0.005,0.6676,0.0078,0.2107,baseline_lr_ref,0.0,0.0006,2,0.0006,LR one-hot min_frequency 0.005
+rare_xgb_0.02,0.6684,0.0063,0.2239,baseline_xgb_ref,-0.0011,0.0026,2,-0.0045,XGB rare threshold 0.02
+rare_lr_0.02,0.6654,0.0076,0.2081,baseline_lr_ref,-0.0021,0.002,1,-0.002,LR one-hot min_frequency 0.02
+rare_xgb_0.05,0.6632,0.0057,0.2139,baseline_xgb_ref,-0.0063,0.0018,0,-0.0146,XGB rare threshold 0.05
+rare_lr_0.05,0.6615,0.0076,0.2057,baseline_lr_ref,-0.006,0.0012,0,-0.0044,LR one-hot min_frequency 0.05
+enc_xgb_onehot,0.6704,0.0047,0.2267,baseline_xgb_ref,0.0009,0.0023,3,-0.0017,XGB categorical encoding = onehot
+enc_xgb_ordinal,0.6653,0.0044,0.2187,baseline_xgb_ref,-0.0042,0.0041,1,-0.0097,XGB categorical encoding = ordinal
+enc_xgb_count,0.6671,0.0059,0.2205,baseline_xgb_ref,-0.0024,0.0004,0,-0.0079,XGB categorical encoding = count
+enc_xgb_target,0.6661,0.0063,0.2208,baseline_xgb_ref,-0.0034,0.0026,1,-0.0077,XGB categorical encoding = target
+enc_xgb_target+native,0.6703,0.0056,0.2272,baseline_xgb_ref,0.0008,0.0016,3,-0.0013,XGB categorical encoding = target+native
+enc_xgb_native_maxcat_onehot8,0.6709,0.0065,0.228,baseline_xgb_ref,0.0014,0.001,4,-0.0004,"native, one-hot split for cats with <8 levels"
+enc_xgb_native_maxcatthresh16,0.6695,0.0059,0.2284,baseline_xgb_ref,0.0,0.0,0,0.0,"native, max_cat_threshold=16 (regularise partition splits)"
+num_lr_raw,0.667,0.0065,0.2175,baseline_lr_ref,-0.0006,0.0011,2,0.0074,LR numeric handling=raw (applied to all continuous cols)
+num_lr_cap99_raw,0.6676,0.0069,0.2139,baseline_lr_ref,0.0,0.0008,3,0.0038,LR numeric handling=cap99_raw (applied to all continuous cols)
+num_lr_cap99_log,0.6677,0.0071,0.2076,baseline_lr_ref,0.0002,0.0012,2,-0.0024,LR numeric handling=cap99_log (applied to all continuous cols)
+num_lr_yeojohnson,0.6622,0.0069,0.1958,baseline_lr_ref,-0.0053,0.0022,0,-0.0143,LR numeric handling=yeojohnson (applied to all continuous cols)
+num_lr_quantile,0.6614,0.0072,0.1951,baseline_lr_ref,-0.0061,0.0029,0,-0.0149,LR numeric handling=quantile (applied to all continuous cols)
+num_lr_spline,0.6669,0.0066,0.2138,baseline_lr_ref,-0.0007,0.0012,1,0.0037,LR numeric handling=spline (applied to all continuous cols)
+num_lr_bins,0.6644,0.0063,0.1985,baseline_lr_ref,-0.0031,0.0015,0,-0.0116,LR numeric handling=bins (applied to all continuous cols)
+fs_xgb_top15_gain,0.6594,0.0049,0.22,baseline_xgb_ref,-0.0101,0.0021,0,-0.0084,XGB keep top 15 by in-fold gain
+fs_xgb_top25_gain,0.666,0.0059,0.225,baseline_xgb_ref,-0.0035,0.0021,0,-0.0034,XGB keep top 25 by in-fold gain
+fs_xgb_top35_gain,0.6707,0.0045,0.2278,baseline_xgb_ref,0.0012,0.0019,3,-0.0006,XGB keep top 35 by in-fold gain
+fs_xgb_corr0.9,0.6695,0.0059,0.2284,baseline_xgb_ref,0.0,0.0,0,0.0,XGB drop numeric cols with |spearman|>0.9 (in-fold)
+fs_xgb_corr0.8,0.6704,0.0049,0.2275,baseline_xgb_ref,0.0009,0.0018,2,-0.001,XGB drop numeric cols with |spearman|>0.8 (in-fold)
+fs_xgb_drop_indiv_meds,0.6704,0.005,0.2282,baseline_xgb_ref,0.0009,0.002,3,-0.0002,XGB drop 10 individual non-insulin med columns (summary counts kept)
+fs_lr_drop_indiv_meds,0.6687,0.0066,0.2102,baseline_lr_ref,0.0011,0.0014,3,0.0002,LR drop 10 individual med columns
+fs_lr_l1_C0.01,0.6667,0.0082,0.2106,baseline_lr_ref,-0.0008,0.0017,2,0.0006,LR L1 C=0.01
+fs_lr_l1_C0.03,0.669,0.0079,0.2112,baseline_lr_ref,0.0015,0.0014,5,0.0011,LR L1 C=0.03
+tuned_xgb_ref,0.678,0.0071,0.2318,tuned_xgb_ref,0.0,0.0,0,0.0,"current tuned XGB params, current preprocessing (spw 7.8, rare 1%)"
+tuned_xgb_noweight,0.6786,0.0077,0.2333,tuned_xgb_ref,0.0006,0.0008,4,0.0015,"tuned params, no class weight"
+tuned_xgb_rare0.002,0.6791,0.0077,0.2323,tuned_xgb_ref,0.0012,0.0007,5,0.0005,"tuned params, rare 0.2%"
+tuned_xgb_rare0,0.6797,0.0081,0.2339,tuned_xgb_ref,0.0018,0.0012,5,0.0021,"tuned params, no rare grouping"
+tuned_xgb_noweight_rare0.002,0.6799,0.0083,0.2352,tuned_xgb_ref,0.0019,0.0015,5,0.0034,"tuned params, no weight, rare 0.2%"
+tuned_xgb_noweight_rare0.002_600t,0.6815,0.0079,0.2382,tuned_xgb_ref,0.0035,0.0013,5,0.0063,"tuned, no weight, rare 0.2%, 600 trees"
+ref_xgb_noweight_rare0.002,0.6771,0.0071,0.2347,baseline_xgb_ref,0.0076,0.0031,5,0.0063,"ref params, no weight, rare 0.2%"
+num_lr_raw+log,0.668,0.0064,0.2152,baseline_lr_ref,0.0005,0.0012,4,0.0051,LR: skewed counts both raw-scaled and log-scaled
+num_lr_spline_nocap,0.6668,0.0065,0.2144,baseline_lr_ref,-0.0008,0.0012,1,0.0043,"LR: quantile-knot splines, linear extrapolation, no cap"
+num_lr_raw_rare0.002,0.6682,0.0075,0.2192,baseline_lr_ref,0.0007,0.0012,2,0.0091,LR: raw scaled numerics + rare 0.2%
+num_lr_raw+log_rare0.002,0.6693,0.0075,0.2171,baseline_lr_ref,0.0018,0.0012,5,0.007,LR: raw+log + rare 0.2%
+best_module_xgb_ref_params,0.6771,0.0071,0.2347,baseline_xgb_ref,0.0076,0.0031,5,0.0063,"best_preprocessing.py, ref XGB params, no weight, rare 0.2%"
+best_module_xgb_tuned_params,0.6799,0.0083,0.2352,tuned_xgb_ref,0.0019,0.0015,5,0.0034,"best_preprocessing.py, tuned XGB params (285 trees), no weight, rare 0.2%"
+best_module_xgb_tuned_weighted,0.6791,0.0078,0.2323,tuned_xgb_ref,0.0011,0.0007,5,0.0005,"best_preprocessing.py, tuned params, spw 7.8, rare 0.2%"
+best_module_lr,0.6693,0.0073,0.217,baseline_lr_ref,0.0017,0.0011,5,0.0069,"best_preprocessing.py LR: raw+log counts, rare 0.2%, C=1 balanced"
+seednoise_xgb_ref_seed1,0.6705,0.0045,0.2277,baseline_xgb_ref,0.001,0.0023,3,-0.0007,"ref XGB, only random_state=1 changed (noise gauge)"
+seednoise_xgb_ref_seed2,0.6692,0.0048,0.2264,baseline_xgb_ref,-0.0003,0.0024,2,-0.002,"ref XGB, only random_state=2 changed (noise gauge)"
+seednoise_xgb_ref_seed3,0.6694,0.005,0.2255,baseline_xgb_ref,-0.0001,0.0024,3,-0.003,"ref XGB, only random_state=3 changed (noise gauge)"

@@ -1,0 +1,1 @@
+[models] catboost_optuna_None_refit: AUC 0.6811±0.0071  PR-AUC 0.2414  (3887.9s)

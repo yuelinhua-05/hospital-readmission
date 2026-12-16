@@ -1,0 +1,4 @@
+model,threshold,flagged,caught,missed,false_alarms,precision,recall,F1
+LACE only,10.0,1826,293,1970,1533,0.16,0.129,0.143
+Logistic regression,0.562,4646,973,1290,3673,0.209,0.43,0.282
+XGBoost,0.326,4160,951,1312,3209,0.229,0.42,0.296
